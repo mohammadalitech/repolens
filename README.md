@@ -55,15 +55,24 @@ The insight panel uses transparent rules over repository metadata (for example, 
 
 ## Project structure
 
-```text
+\`\`\`text
 repolens/
 ├── index.html
 ├── styles.css
 ├── app.js
 ├── README.md
 ├── LICENSE
-└── .gitignore
-```
+├── .gitignore
+├── tests/
+│   └── smoke.test.cjs
+└── .github/
+    └── workflows/
+        └── deploy.yml
+\`\`\`
+
+## Tests
+
+The deployment workflow runs JavaScript syntax validation and Node.js smoke tests with `node --test` before publishing the site.
 
 ## Contributing
 
