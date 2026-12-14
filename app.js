@@ -14,23 +14,22 @@ const setHTML = (id, html) => { $(id).innerHTML = html; };
 function parseRepository(value) {
   const raw = value.trim();
   let path = raw;
-  if (/^https?:\\/\\//i.test(raw) || /^(www\\.)?github\\.com\\//i.test(raw)) {
+  if (/^https?:\/\//i.test(raw) || /^(www\.)?github\.com\//i.test(raw)) {
     let url;
-    try { url = new URL(/^https?:\\/\\//i.test(raw) ? raw : "https://" + raw); }
+    try { url = new URL(/^https?:\/\//i.test(raw) ? raw : "https://" + raw); }
     catch { throw new Error("Enter a valid GitHub URL or owner/repository, for example vercel/next.js."); }
     if (url.hostname.toLowerCase() !== "github.com" && url.hostname.toLowerCase() !== "www.github.com") {
       throw new Error("Please enter a URL from github.com or use owner/repository format.");
     }
-    path = url.pathname.replace(/^\\/+|\\/+$/g, "");
+    path = url.pathname.replace(/^\/+|\/+$/g, "");
   }
-  path = path.replace(/\\.git$/i, "");
+  path = path.replace(/\.git$/i, "");
   const parts = path.split("/");
   if (parts.length !== 2 || !/^[a-zA-Z0-9-]{1,39}$/.test(parts[0]) || !/^[a-zA-Z0-9_.-]+$/.test(parts[1])) {
     throw new Error("Enter a valid GitHub URL or owner/repository, for example vercel/next.js.");
   }
   return { owner: parts[0], repo: parts[1] };
 }
-
 async function github(path) {
   const response = await fetch(API + path, { headers: { Accept:"application/vnd.github+json", "X-GitHub-Api-Version":"2022-11-28" } });
   if (!response.ok) {
