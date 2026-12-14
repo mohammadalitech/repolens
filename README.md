@@ -4,10 +4,10 @@
 
 RepoLens is a lightweight, responsive repository explorer built with HTML, CSS and vanilla JavaScript. Enter a GitHub repository URL or `owner/repository` and get a compact report powered by the GitHub REST API.
 
-## Features
+## Live demo\n\nTry RepoLens: https://mohammadalitech.github.io/repolens/\n\nSource code: https://github.com/mohammadalitech/repolens\n\n## Features
 
 - Repository overview: description, visibility, primary language and license.
-- Key metrics: stars, forks, open issues and watchers.
+- Key metrics: stars, forks, open issues (GitHub’s count can include pull requests) and watchers.
 - Language breakdown based on bytes reported by GitHub.
 - Root directory browser for files and folders.
 - Recent commit summaries.
