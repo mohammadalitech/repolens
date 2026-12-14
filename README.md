@@ -55,7 +55,7 @@ The insight panel uses transparent rules over repository metadata (for example, 
 
 ## Project structure
 
-\`\`\`text
+```text
 repolens/
 ├── index.html
 ├── styles.css
@@ -68,7 +68,7 @@ repolens/
 └── .github/
     └── workflows/
         └── deploy.yml
-\`\`\`
+```
 
 ## Tests
 
